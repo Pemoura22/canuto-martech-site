@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Canuto | Canuto MarTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep:    #0B1826;
+  --surf:    #0F2035;
+  --card:    #162A40;
+  --card-h:  #1C3450;
+  --amber:   #F5A623;
+  --amber-d: rgba(245,166,35,.12);
+  --amber-g: rgba(245,166,35,.35);
+  --teal:    #2DD4BF;
+  --teal-d:  rgba(45,212,191,.10);
+  --text:    #EEF4F9;
+  --text2:   #7FAABB;
+  --text3:   #3A6078;
+  --bdr:     rgba(255,255,255,.07);
+  --bdra:    rgba(245,166,35,.22);
+  --r:       12px;
+  --rl:      20px;
+  --f:       'Plus Jakarta Sans', system-ui, sans-serif;
+  --m:       'Space Mono', 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--f); background: var(--deep); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.033) 1px, transparent 1px);
+  background-size: 36px 36px; pointer-events: none; z-index: 0;
+}
+
+/* NAV */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 64px; display: flex; align-items: center; justify-content: space-between;
+  transition: background .3s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+#nav.solid { background: rgba(11,24,38,.9); backdrop-filter: blur(18px); border-color: var(--bdr); }
+.logo { font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+.logo span { color: var(--amber); }
+.nav-links { list-style: none; display: flex; gap: 40px; }
+.nav-links a { font-size: .875rem; font-weight: 500; color: var(--text2); transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.btn-nav {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber); color: var(--deep);
+  font-family: var(--f); font-size: .85rem; font-weight: 700;
+  padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-nav:hover { background: #ffbe55; transform: translateY(-1px); }
+
+/* UTILS */
+section { position: relative; z-index: 1; }
+.eyebrow { font-family: var(--m); font-size: .72rem; font-weight: 700; color: var(--amber); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
+.sec-title { font-size: clamp(1.8rem, 2.8vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: 12px; }
+.sec-sub { font-size: 1rem; color: var(--text2); max-width: 480px; margin-bottom: 56px; }
+.btn-p {
+  display: inline-flex; align-items: center;
+  background: var(--amber); color: var(--deep);
+  font-family: var(--f); font-size: .95rem; font-weight: 700;
+  padding: 14px 28px; border-radius: var(--r); border: none; cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-p:hover { background: #ffbe55; transform: translateY(-2px); box-shadow: 0 8px 28px var(--amber-g); }
+.btn-s {
+  display: inline-flex; align-items: center;
+  background: transparent; color: var(--text);
+  font-family: var(--f); font-size: .95rem; font-weight: 600;
+  padding: 14px 28px; border-radius: var(--r); border: 1px solid var(--bdra); cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.btn-s:hover { border-color: var(--amber); background: var(--amber-d); }
+.tag { font-family: var(--m); font-size: .68rem; padding: 3px 10px; border-radius: 100px; border: 1px solid var(--bdr); color: var(--text3); background: var(--surf); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fi { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.fi.vis { opacity: 1; transform: translateY(0); }
+
+/* HERO */
+#hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 64px 80px; gap: 60px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(45,212,191,.1); border: 1px solid rgba(45,212,191,.22); border-radius: 100px; padding: 5px 14px; font-size: .78rem; font-weight: 600; color: var(--teal); margin-bottom: 28px; width: fit-content; }
+.bdot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-h1 { font-size: clamp(2.5rem, 4.8vw, 4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; margin-bottom: 22px; }
+.hero-h1 em { font-style: normal; color: var(--amber); }
+.hero-p { font-size: 1.05rem; color: var(--text2); max-width: 480px; margin-bottom: 40px; line-height: 1.75; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-vis { display: flex; align-items: center; justify-content: center; }
+.wf { width: 100%; max-width: 530px; height: auto; }
+
+/* SVG Animations */
+.fp  { fill:none; stroke-width:1.5; stroke:rgba(245,166,35,.26); stroke-dasharray:7 6; animation:flow 3.3s linear infinite; }
+.fp2 { fill:none; stroke-width:1.5; stroke:rgba(45,212,191,.30); stroke-dasharray:7 6; animation:flow 2.7s linear infinite reverse; }
+@keyframes flow { from{stroke-dashoffset:0} to{stroke-dashoffset:-26} }
+.ho  { fill:rgba(245,166,35,.07); stroke:rgba(245,166,35,.28); stroke-width:1; }
+.hm  { fill:rgba(245,166,35,.15); stroke:rgba(245,166,35,.55); stroke-width:1.5; }
+.hr  { fill:none; stroke:var(--amber); stroke-width:1; opacity:.5; stroke-dasharray:9 5; transform-box:fill-box; transform-origin:center; animation:spin 22s linear infinite; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hp  { fill:none; stroke:var(--amber); stroke-width:1; transform-box:fill-box; transform-origin:center; animation:hpulse 3.5s ease-out infinite; }
+@keyframes hpulse { 0%{opacity:.55;transform:scale(1)} 100%{opacity:0;transform:scale(2)} }
+.nb  { fill:#162A40; stroke:rgba(255,255,255,.09); stroke-width:1; }
+.nn  { fill:var(--text); font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; font-weight:700; text-anchor:middle; pointer-events:none; }
+.nt  { fill:#7FAABB; font-family:'Plus Jakarta Sans',sans-serif; font-size:8.5px; text-anchor:middle; pointer-events:none; }
+.hl  { fill:var(--amber); font-family:'Space Mono',monospace; font-size:12px; font-weight:700; text-anchor:middle; }
+.hs  { fill:rgba(245,166,35,.65); font-family:'Plus Jakarta Sans',sans-serif; font-size:9px; text-anchor:middle; }
+
+/* METRICS */
+#metrics { padding: 80px 64px; border-top: 1px solid var(--bdr); }
+.mg { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.mc {
+  background: var(--card); border: 1px solid var(--bdr); border-radius: var(--rl);
+  padding: 36px 28px; position: relative; overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.mc::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--amber),var(--teal)); opacity:0; transition:opacity .2s; }
+.mc:hover { border-color: var(--bdra); transform: translateY(-3px); }
+.mc:hover::after { opacity:1; }
+.mp { font-family:var(--m); font-size:.82rem; color:var(--amber); margin-bottom:4px; }
+.mn { font-family:var(--m); font-size:2.4rem; font-weight:700; color:var(--text); line-height:1; margin-bottom:4px; }
+.ms { font-size:1.5rem; color:var(--amber); font-family:var(--m); }
+.ml { font-size:.86rem; color:var(--text2); margin-top:10px; line-height:1.5; }
+
+/* SERVICES */
+#services { padding: 100px 64px; }
+.sg { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sc { background:var(--card); border:1px solid var(--bdr); border-radius:var(--rl); padding:40px; transition:border-color .2s,transform .2s,background .2s; }
+.sc:hover { border-color:var(--bdra); transform:translateY(-3px); background:var(--card-h); }
+.si { width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:22px; }
+.ia { background:var(--amber-d); } .it { background:var(--teal-d); }
+.st { font-size:1.15rem; font-weight:700; margin-bottom:12px; letter-spacing:-.01em; }
+.sd { font-size:.9rem; color:var(--text2); line-height:1.75; margin-bottom:20px; }
+
+/* CASES */
+#cases { padding: 100px 64px; border-top: 1px solid var(--bdr); }
+.cg { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.cc { background:var(--card); border:1px solid var(--bdr); border-radius:var(--rl); padding:34px; display:flex; flex-direction:column; gap:14px; transition:border-color .2s,transform .2s; }
+.cc:hover { border-color:var(--bdra); transform:translateY(-3px); }
+.cc.feat { grid-column:span 2; background:linear-gradient(130deg,var(--card) 0%,rgba(245,166,35,.04) 100%); border-color:var(--bdra); }
+.cb { display:inline-flex; align-items:center; gap:5px; font-size:.75rem; font-weight:600; color:var(--teal); background:var(--teal-d); border:1px solid rgba(45,212,191,.18); padding:3px 12px; border-radius:100px; width:fit-content; }
+.cr { font-family:var(--m); font-weight:700; color:var(--amber); line-height:1; }
+.ct { font-size:1.05rem; font-weight:700; letter-spacing:-.01em; }
+.cd { font-size:.875rem; color:var(--text2); line-height:1.7; flex:1; }
+
+/* STACK */
+#stack { padding:56px 0; border-top:1px solid var(--bdr); overflow:hidden; }
+.sl { text-align:center; margin-bottom:28px; font-family:var(--m); font-size:.7rem; color:var(--text3); letter-spacing:.1em; text-transform:uppercase; }
+.mt { display:flex; gap:0; width:max-content; animation:marquee 28s linear infinite; }
+.mt:hover { animation-play-state:paused; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.si2 { display:flex; align-items:center; gap:9px; padding:10px 30px; border-right:1px solid var(--bdr); white-space:nowrap; color:var(--text2); font-size:.88rem; font-weight:600; }
+.sd2 { width:5px; height:5px; border-radius:50%; background:var(--amber); flex-shrink:0; }
+
+/* ABOUT */
+#about { padding:100px 64px; border-top:1px solid var(--bdr); }
+.ag { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.ab p { color:var(--text2); line-height:1.85; margin-bottom:18px; }
+.ab p strong { color:var(--text); }
+.cred { margin-top:30px; padding:20px 22px; background:var(--teal-d); border:1px solid rgba(45,212,191,.18); border-radius:var(--r); display:flex; gap:14px; align-items:flex-start; }
+.ci { font-size:1.4rem; flex-shrink:0; margin-top:2px; }
+.ct2 { font-size:.875rem; font-weight:700; color:var(--teal); margin-bottom:4px; }
+.cd2 { font-size:.8rem; color:var(--text2); line-height:1.55; }
+.as { display:flex; flex-direction:column; gap:16px; }
+.as2 { background:var(--card); border:1px solid var(--bdr); border-radius:var(--r); padding:22px 26px; display:flex; align-items:center; gap:20px; }
+.an { font-family:var(--m); font-size:1.8rem; font-weight:700; color:var(--amber); min-width:76px; }
+.at { font-size:.875rem; color:var(--text2); }
+.at strong { display:block; color:var(--text); font-size:.95rem; margin-bottom:2px; }
+
+/* CTA */
+#contact { padding:100px 64px 120px; }
+.cta-box { background:linear-gradient(135deg,var(--card) 0%,var(--surf) 100%); border:1px solid var(--bdra); border-radius:24px; padding:80px; text-align:center; position:relative; overflow:hidden; }
+.cta-box::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:500px; height:220px; background:radial-gradient(ellipse,rgba(245,166,35,.1),transparent 70%); pointer-events:none; }
+.cta-h { font-size:clamp(2rem,3.5vw,2.8rem); font-weight:800; letter-spacing:-.03em; margin-bottom:18px; }
+.cta-h em { font-style:normal; color:var(--amber); }
+.cta-p { font-size:1rem; color:var(--text2); max-width:460px; margin:0 auto 36px; }
+.cta-a { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+/* FOOTER */
+footer { padding:32px 64px; border-top:1px solid var(--bdr); display:flex; align-items:center; justify-content:space-between; }
+footer p { font-size:.8rem; color:var(--text3); }
+.fl { display:flex; gap:24px; }
+.fl a { font-size:.8rem; color:var(--text3); text-decoration:none; transition:color .2s; }
+.fl a:hover { color:var(--amber); }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;padding:120px 40px 80px;}
+  .hero-vis{display:none;}
+  .mg{grid-template-columns:repeat(2,1fr);}
+  .sg{grid-template-columns:1fr;}
+  .cg{grid-template-columns:1fr;}
+  .cc.feat{grid-column:span 1;}
+  .ag{grid-template-columns:1fr;gap:40px;}
+  #nav,#metrics,#services,#cases,#about,#contact{padding-left:40px;padding-right:40px;}
+  footer{padding:28px 40px;}
+  .cta-box{padding:56px 40px;}
+}
+@media(max-width:640px){
+  #hero{padding:100px 24px 60px;}
+  .mg{grid-template-columns:1fr;}
+  #metrics,#services,#cases,#about,#contact{padding-left:24px;padding-right:24px;}
+  footer{flex-direction:column;gap:14px;text-align:center;padding:24px;}
+  #nav{padding:16px 24px;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Canuto<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#metrics">Resultados</a></li>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#about">Sobre</a></li>
+  </ul>
+  <a href="#contact" class="btn-nav">Vamos conversar →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="badge"><span class="bdot"></span>Disponível para novos projetos</div>
+    <h1 class="hero-h1">Marketing que não para.<br><em>Mesmo quando você para.</em></h1>
+    <p class="hero-p">Sistemas de automação com IA que executam sua estratégia, escalam operações e geram resultados sem intervenção manual, 24 horas por dia.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-p">Iniciar um projeto</a>
+      <a href="#cases" class="btn-s">Ver cases →</a>
+    </div>
+  </div>
+
+  <!-- Animated Workflow Graph -->
+  <div class="hero-vis">
+    <svg class="wf" viewBox="0 0 580 490" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Ambient glow -->
+      <circle cx="290" cy="250" r="100" fill="rgba(245,166,35,.04)"/>
+      <circle cx="290" cy="250" r="140" fill="rgba(245,166,35,.02)"/>
+
+      <!-- Flow paths (rendered under nodes) -->
+      <line class="fp"  x1="290" y1="250" x2="290" y2="95" style="animation-delay:0s"/>
+      <line class="fp2" x1="290" y1="250" x2="424" y2="172" style="animation-delay:-.9s"/>
+      <line class="fp"  x1="290" y1="250" x2="424" y2="328" style="animation-delay:-.5s"/>
+      <line class="fp2" x1="290" y1="250" x2="290" y2="405" style="animation-delay:-1.4s"/>
+      <line class="fp"  x1="290" y1="250" x2="156" y2="328" style="animation-delay:-1.9s"/>
+      <line class="fp2" x1="290" y1="250" x2="156" y2="172" style="animation-delay:-.75s"/>
+
+      <!-- Hub pulse rings -->
+      <circle class="hp" cx="290" cy="250" r="62" style="animation-delay:0s"/>
+      <circle class="hp" cx="290" cy="250" r="62" style="animation-delay:1.75s"/>
+
+      <!-- Hub -->
+      <circle class="ho" cx="290" cy="250" r="68"/>
+      <circle class="hm" cx="290" cy="250" r="47"/>
+      <circle class="hr" cx="290" cy="250" r="65"/>
+      <text class="hl" x="290" y="246">PC</text>
+      <text class="hs" x="290" y="261">Sistema</text>
+
+      <!-- n8n — top (290, 95) -->
+      <g transform="translate(290,95)">
+        <rect class="nb" x="-40" y="-26" width="80" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">n8n</text>
+        <text class="nt" x="0" y="13">Automação</text>
+      </g>
+
+      <!-- HubSpot — upper-right (424, 172) -->
+      <g transform="translate(424,172)">
+        <rect class="nb" x="-46" y="-26" width="92" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">HubSpot</text>
+        <text class="nt" x="0" y="13">CRM & Email</text>
+      </g>
+
+      <!-- Gemini — lower-right (424, 328) -->
+      <g transform="translate(424,328)">
+        <rect class="nb" x="-40" y="-26" width="80" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">Gemini</text>
+        <text class="nt" x="0" y="13">Geração IA</text>
+      </g>
+
+      <!-- GPT-4o — bottom (290, 405) -->
+      <g transform="translate(290,405)">
+        <rect class="nb" x="-42" y="-26" width="84" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">GPT-4o</text>
+        <text class="nt" x="0" y="13">Raciocínio</text>
+      </g>
+
+      <!-- ClickUp — lower-left (156, 328) -->
+      <g transform="translate(156,328)">
+        <rect class="nb" x="-42" y="-26" width="84" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">ClickUp</text>
+        <text class="nt" x="0" y="13">Gestão</text>
+      </g>
+
+      <!-- SharePoint — upper-left (156, 172) -->
+      <g transform="translate(156,172)">
+        <rect class="nb" x="-50" y="-26" width="100" height="52" rx="12"/>
+        <text class="nn" x="0" y="-3">SharePoint</text>
+        <text class="nt" x="0" y="13">Documentos</text>
+      </g>
+
+    </svg>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="mg">
+    <div class="mc fi">
+      <div class="mp">R$</div>
+      <div class="mn"><span class="counter" data-t="210000">0</span><span class="ms">+</span></div>
+      <div class="ml">economizados por ano com automação de blog</div>
+    </div>
+    <div class="mc fi" style="transition-delay:.08s">
+      <div class="mp">#</div>
+      <div class="mn"><span class="counter" data-t="5">0</span><span class="ms">+</span></div>
+      <div class="ml">sistemas multi-agente de IA em produção</div>
+    </div>
+    <div class="mc fi" style="transition-delay:.16s">
+      <div class="mp">∞</div>
+      <div class="mn"><span class="counter" data-t="24">0</span><span class="ms">h</span></div>
+      <div class="ml">por dia, 7 dias por semana, workflows sem parar</div>
+    </div>
+    <div class="mc fi" style="transition-delay:.24s">
+      <div class="mp">→</div>
+      <div class="mn"><span class="counter" data-t="3">0</span><span class="ms">+</span></div>
+      <div class="ml">produtos digitais entregues do zero ao deploy</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="eyebrow">// Serviços</div>
+  <h2 class="sec-title">O que eu entrego</h2>
+  <p class="sec-sub">Da estratégia à execução técnica, sem precisar de um time inteiro.</p>
+  <div class="sg">
+    <div class="sc fi">
+      <div class="si ia">⚡</div>
+      <h3 class="st">Automação de Marketing</h3>
+      <p class="sd">Workflows inteligentes que executam sua estratégia automaticamente: geração de conteúdo, email marketing, redes sociais, nutrição de leads e relatórios. Tudo em piloto automático.</p>
+      <div class="tags"><span class="tag">n8n</span><span class="tag">HubSpot</span><span class="tag">Email Marketing</span><span class="tag">Disparos em massa</span></div>
+    </div>
+    <div class="sc fi" style="transition-delay:.08s">
+      <div class="si it">🤖</div>
+      <h3 class="st">Sistemas Multi-Agente IA</h3>
+      <p class="sd">Múltiplos agentes de IA especializados trabalhando em conjunto: SEO, copywriting, pesquisa, RAG com base de conhecimento e orquestração inteligente de tarefas complexas.</p>
+      <div class="tags"><span class="tag">GPT-4o</span><span class="tag">Gemini</span><span class="tag">Claude</span><span class="tag">RAG / PgVector</span></div>
+    </div>
+    <div class="sc fi" style="transition-delay:.16s">
+      <div class="si ia">🗺️</div>
+      <h3 class="st">Estratégia MarTech & GTM</h3>
+      <p class="sd">Definição e implementação do stack tecnológico ideal: go-to-market, integração de ferramentas, automação de funis e infraestrutura de crescimento escalável para o seu negócio.</p>
+      <div class="tags"><span class="tag">GTM</span><span class="tag">Stack MarTech</span><span class="tag">Funis</span><span class="tag">Analytics</span></div>
+    </div>
+    <div class="sc fi" style="transition-delay:.24s">
+      <div class="si it">📦</div>
+      <h3 class="st">Produtos Digitais</h3>
+      <p class="sd">Do briefing ao deploy: sites, aplicativos e MVPs com IA integrada. Produtos funcionais, escaláveis e prontos para o mercado, com velocidade que agência não tem.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">MVP</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="eyebrow">// Cases</div>
+  <h2 class="sec-title">Resultados reais</h2>
+  <p class="sec-sub">Projetos que saíram do zero e transformaram operações.</p>
+  <div class="cg">
+
+    <!-- Featured -->
+    <div class="cc feat fi">
+      <div class="cb">🏆 Case de destaque</div>
+      <div class="cr" style="font-size:2.6rem">R$ 210.000+</div>
+      <h3 class="ct">Economia anual com automação de blog</h3>
+      <p class="cd">Pipeline de criação de conteúdo com IA que substituiu um processo manual e custoso. Agentes especializados geram, revisam e publicam artigos SEO-otimizados automaticamente, com a operação rodando 24/7 sem intervenção humana.</p>
+      <div class="tags"><span class="tag">n8n</span><span class="tag">IA Generativa</span><span class="tag">SEO</span><span class="tag">WordPress</span></div>
+    </div>
+
+    <div class="cc fi" style="transition-delay:.08s">
+      <div class="cb">🤖 Multi-agente</div>
+      <div class="cr" style="font-size:1.55rem">Pipeline IA</div>
+      <h3 class="ct">Conteúdo SEO automatizado</h3>
+      <p class="cd">Sistema multi-agente gerando blog posts otimizados automaticamente: SEO, briefing, redação, RAG e visual via n8n, com publicação direta no WordPress.</p>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">WordPress</span><span class="tag">Multi-agente</span></div>
+    </div>
+
+    <div class="cc fi" style="transition-delay:.08s">
+      <div class="cb">✉️ Email Marketing</div>
+      <div class="cr" style="font-size:1.55rem">Email com IA</div>
+      <h3 class="ct">Régua de relacionamento com IA</h3>
+      <p class="cd">Geração automática de emails com copy personalizada via LLM, banners criados por IA e integração direta com HubSpot para disparo segmentado em escala.</p>
+      <div class="tags"><span class="tag">HubSpot</span><span class="tag">Gemini</span><span class="tag">SharePoint</span></div>
+    </div>
+
+    <div class="cc fi" style="transition-delay:.16s">
+      <div class="cb">📱 Produto digital</div>
+      <div class="cr" style="font-size:1.55rem">3 produtos</div>
+      <h3 class="ct">Carta por Carta · Safety Zone · Furingo</h3>
+      <p class="cd">Três produtos digitais entregues do conceito ao deploy: sites e aplicativos com backend, design e integrações de IA funcionando em produção.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">IA integrada</span></div>
+    </div>
+
+    <div class="cc fi" style="transition-delay:.24s">
+      <div class="cb">🧠 Treinamento IA</div>
+      <div class="cr" style="font-size:1.55rem">Labelbox</div>
+      <h3 class="ct">Red Teaming & avaliação de LLMs</h3>
+      <p class="cd">Análise de outputs de IA para melhoria de modelos de linguagem, identificação de vieses, limitações e soluções em português. Poucos no mercado podem dizer que ajudaram a treinar os LLMs que usamos.</p>
+      <div class="tags"><span class="tag">PLN</span><span class="tag">Red Teaming</span><span class="tag">LLM Eval</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STACK MARQUEE -->
+<section id="stack">
+  <p class="sl">Tecnologias & ferramentas</p>
+  <div class="mt">
+    <span class="si2"><span class="sd2"></span>n8n</span>
+    <span class="si2"><span class="sd2"></span>HubSpot</span>
+    <span class="si2"><span class="sd2"></span>ClickUp</span>
+    <span class="si2"><span class="sd2"></span>SharePoint</span>
+    <span class="si2"><span class="sd2"></span>Gemini 2.0</span>
+    <span class="si2"><span class="sd2"></span>GPT-4o</span>
+    <span class="si2"><span class="sd2"></span>Claude API</span>
+    <span class="si2"><span class="sd2"></span>PostgreSQL</span>
+    <span class="si2"><span class="sd2"></span>FastAPI</span>
+    <span class="si2"><span class="sd2"></span>Next.js</span>
+    <span class="si2"><span class="sd2"></span>Python</span>
+    <span class="si2"><span class="sd2"></span>PgVector / RAG</span>
+    <span class="si2"><span class="sd2"></span>WordPress</span>
+    <span class="si2"><span class="sd2"></span>n8n</span>
+    <span class="si2"><span class="sd2"></span>HubSpot</span>
+    <span class="si2"><span class="sd2"></span>ClickUp</span>
+    <span class="si2"><span class="sd2"></span>SharePoint</span>
+    <span class="si2"><span class="sd2"></span>Gemini 2.0</span>
+    <span class="si2"><span class="sd2"></span>GPT-4o</span>
+    <span class="si2"><span class="sd2"></span>Claude API</span>
+    <span class="si2"><span class="sd2"></span>PostgreSQL</span>
+    <span class="si2"><span class="sd2"></span>FastAPI</span>
+    <span class="si2"><span class="sd2"></span>Next.js</span>
+    <span class="si2"><span class="sd2"></span>Python</span>
+    <span class="si2"><span class="sd2"></span>PgVector / RAG</span>
+    <span class="si2"><span class="sd2"></span>WordPress</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ag">
+    <div class="ab">
+      <div class="eyebrow">// Sobre</div>
+      <h2 class="sec-title">Estrategista de marketing.<br>Engenheiro de sistemas.</h2>
+      <p>Sou <strong>Pedro Canuto</strong>, fundador da <strong>Canuto MarTech</strong> e Analista de Marketing Sênior especializado em automação estratégica com IA. Construo sistemas que transformam estratégia de marketing em infraestrutura que opera sozinha.</p>
+      <p>Meu diferencial é a interseção rara: entendo <strong>marketing de negócio</strong>, funis, personas, conversão, e construo a <strong>infraestrutura técnica</strong> que executa essa estratégia. Sem intermediários, sem ruído.</p>
+      <p>Formando em <strong>Tecnologia em IA e Machine Learning</strong>, com projetos reais em produção usando GPT-4o, Gemini, Claude, n8n, PostgreSQL e muito mais.</p>
+      <div class="cred">
+        <span class="ci">🧠</span>
+        <div>
+          <div class="ct2">Treinador de IA: Labelbox / Talent Store</div>
+          <div class="cd2">Red teaming e avaliação de modelos de linguagem em português brasileiro. Um dos poucos especialistas de marketing que ajudou a treinar os LLMs que o mercado usa hoje.</div>
+        </div>
+      </div>
+    </div>
+    <div class="as fi">
+      <div class="as2">
+        <div class="an">1+</div>
+        <div class="at"><strong>Ano de especialização</strong>Foco em automação de marketing com IA em ambiente corporativo real</div>
+      </div>
+      <div class="as2">
+        <div class="an">8+</div>
+        <div class="at"><strong>Sistemas em produção</strong>Workflows, agentes e integrações rodando em empresas, não em demos</div>
+      </div>
+      <div class="as2">
+        <div class="an">4+</div>
+        <div class="at"><strong>LLMs dominados</strong>GPT-4o, Gemini, Claude e modelos especializados, o certo para cada tarefa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta-box">
+    <h2 class="cta-h">Pronto para automatizar<br><em>seu marketing?</em></h2>
+    <p class="cta-p">Vamos conversar sobre o que é possível construir e quanto você pode economizar.</p>
+    <div class="cta-a">
+      <a href="mailto:seu@email.com" class="btn-p">Enviar mensagem</a>
+      <a href="https://www.linkedin.com/in/" class="btn-s" target="_blank">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Pedro Canuto · Canuto MarTech</p>
+  <div class="fl">
+    <a href="https://www.linkedin.com/in/" target="_blank">LinkedIn</a>
+    <a href="#hero">Início</a>
+    <a href="#contact">Contato</a>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.t);
+  const dur = target > 100 ? 2400 : 1600;
+  let t0 = null;
+  const step = ts => {
+    if (!t0) t0 = ts;
+    const p = Math.min((ts - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.floor(e * target).toLocaleString('pt-BR');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); cObs.unobserve(e.target); } });
+}, {threshold: 0.5});
+document.querySelectorAll('.counter').forEach(c => cObs.observe(c));
+
+const fObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); fObs.unobserve(e.target); } });
+}, {threshold: 0.1});
+document.querySelectorAll('.fi').forEach(el => fObs.observe(el));
+</script>
+</body>
+</html>
